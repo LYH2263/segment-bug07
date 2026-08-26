@@ -37,7 +37,15 @@ func NewWriter(mode SyncMode) *Writer {
 }
 
 // Append serializes and appends one record.
+//
+// The context is honored before the buffer is mutated: a canceled context
+// aborts the append without touching w.buf or advancing w.seq, so a stream
+// that the client cancels mid-flight stops growing the WAL rather than
+// persisting records that were queued after the cancellation.
 func (w *Writer) Append(ctx context.Context, rec Record) error {
+	if err := ctx.Err(); err != nil {
+		return err
+	}
 	if len(rec.Key) == 0 {
 		return fmt.Errorf("wal: empty key")
 	}

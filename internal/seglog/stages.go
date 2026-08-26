@@ -21,6 +21,9 @@ func NewStages(p *Pipeline) *Stages {
 
 // AppendRecord executes WAL append for one key/value record.
 func (s *Stages) AppendRecord(ctx context.Context, sess *AppendSession, key string, payload []byte) error {
+	if err := ctx.Err(); err != nil {
+		return err
+	}
 	rec := wal.Record{Seq: uint64(sess.recs + 1), Key: key, Payload: payload}
 	if err := sess.wal.Append(ctx, rec); err != nil {
 		return err
