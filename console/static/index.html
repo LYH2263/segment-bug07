@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+<meta charset="utf-8"/>
+<title>go-segment 控制台</title>
+<style>
+body{font-family:system-ui,sans-serif;margin:2rem;background:#0f1419;color:#e6edf3}
+h1{color:#58a6ff}pre{background:#161b22;padding:1rem;border-radius:8px}
+</style>
+</head>
+<body>
+<h1>go-segment</h1>
+<p>分段日志 · WAL 追加 · 压缩合并 · 索引读取</p>
+<pre id="stats">加载中…</pre>
+<script>
+fetch('/api/stats').then(r=>r.json()).then(d=>{
+  document.getElementById('stats').textContent=JSON.stringify(d,null,2);
+});
+</script>
+</body>
+</html>
